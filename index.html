@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quiz - Zaawansowane programowanie w Java</title>
+    <link rel="stylesheet" href="../styles/style.css"/>
+</head>
+<body>
+<div class="quiz-container" id="quiz-container">
+    <div id="start-screen">
+        <h1>Quiz: Zaawansowane programowanie w Java</h1>
+        <p class="intro-text">
+            Przygotuj się do egzaminu! Z naszej puli
+            <strong><span id="total-q-count"></span> pytań</strong> aplikacja
+            wybiera partiami po <strong>20 unikalnych zagadnień</strong>, dopóki nie przejdziesz przez całą pulę.
+            Odpowiedzi również są tasowane na nowo za każdym podejściem. <br><br>
+            <span id="pool-info" style="color: var(--primary); font-weight: bold;"></span>
+        </p>
+        <div id="category-buttons" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;"></div>
+        <button class="btn" id="start-btn">Rozpocznij Quiz</button>
+        <button class="btn" id="reset-pool-btn" style="background-color: var(--text-muted); margin-top: 10px;">
+            Resetuj całą pulę pytań
+        </button>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div class="progress">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-text">1 / 20</span>
+        </div>
+        <div class="question" id="question-text"></div>
+        <div id="options-container"></div>
+        <div id="feedback-message" class="feedback"></div>
+        <button class="btn hidden" id="next-btn">Następne pytanie</button>
+    </div>
+
+    <div id="result-screen" class="hidden score-container">
+        <h1>Koniec Quizu!</h1>
+        <p class="intro-text">Oto Twój wynik z tej sesji:</p>
+        <div class="score" id="score"></div>
+        <button class="btn" id="restart-btn">
+            Następna sesja (kolejne 20 pytań z puli)
+        </button>
+        <br>
+        <span id="pool-info2" style="color: #c10000; font-weight: bold;"></span>
+    </div>
+</div>
+<div name="quiz-name" id="java"></div>
+<script src="questions.js"></script>
+<script src="../scripts/single_choice_script.js"></script>
+</body>
+</html>
