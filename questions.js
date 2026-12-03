@@ -2516,6 +2516,207 @@ questionGroups[6].questions.push(
     }
 );
 
+questionGroups[0].questions.push(
+    {
+        question: "Które stwierdzenia poprawnie opisują git reset --soft i git reset --hard?",
+        type: "multiple",
+        options: [
+            "Soft reset przesuwa HEAD i pozostawia zmiany z cofniętych commitów w poczekalni",
+            "Hard reset usuwa zmiany z poczekalni i katalogu roboczego",
+            "Hard reset przywraca stan wskazanej migawki",
+            "Soft reset jest twardym resetem, który zawsze usuwa zmiany z dysku",
+            "Oba warianty resetu zachowują zmiany z cofniętych commitów bez ryzyka utraty"
+        ],
+        correct: [0, 1, 2]
+    },
+    {
+        question: "Które sytuacje mogą wstrzymać przełączenie gałęzi poleceniem git checkout?",
+        type: "multiple",
+        options: [
+            "Niezatwierdzone zmiany w katalogu roboczym",
+            "Zmiany przygotowane w poczekalni",
+            "Konflikt stanu plików pomiędzy gałęziami",
+            "Istnienie dowolnego commita na bieżącej gałęzi",
+            "Brak nazwy zdalnego repozytorium"
+        ],
+        correct: [0, 1, 2]
+    },
+    {
+        question: "Które cechy odpowiadają trzem głównym sekcjom repozytorium Git?",
+        type: "multiple",
+        options: [
+            "Working Directory to bieżący zestaw edytowalnych plików projektu",
+            "Staging Area zawiera zmiany przygotowane do następnego commita",
+            ".git przechowuje metadane i bazę danych wersji",
+            "Staging Area zawiera wszystkie pliki ze wszystkich gałęzi",
+            ".git jest katalogiem z kopią tylko bieżącej wersji bez historii"
+        ],
+        correct: [0, 1, 2]
+    }
+);
+
+questionGroups[1].questions.push(
+    {
+        question: "Które praktyki są zgodne z zasadą YAGNI?",
+        type: "multiple",
+        options: [
+            "Nie tworzyć obsługi wielu przyszłych formatów bez wiarygodnego wymagania",
+            "Najpierw zaimplementować aktualnie potrzebny wariant",
+            "Unikać kodu na zapas, który będzie trudny do późniejszego utrzymania",
+            "Projektować abstrakcyjny system dla trzynastu wariantów przed pojawieniem się jednego",
+            "Dodawać każdą hipotetyczną funkcję od razu"
+        ],
+        correct: [0, 1, 2]
+    },
+    {
+        question: "Które stwierdzenia prawidłowo opisują DRY i KISS?",
+        type: "multiple",
+        options: [
+            "DRY ogranicza niepotrzebne powielanie wiedzy i powtarzalnych czynności",
+            "DRY można realizować przez wydzielenie funkcji, stałych lub modularizację",
+            "KISS zaleca prostszą konstrukcję, gdy spełnia wymagania",
+            "KISS oznacza, że każdy algorytm musi być najbardziej prosty możliwy",
+            "DRY nakazuje kopiować ten sam fragment do każdego miejsca jego użycia"
+        ],
+        correct: [0, 1, 2]
+    },
+    {
+        question: "Które stwierdzenia dotyczą brzytwy Ockhama?",
+        type: "multiple",
+        options: [
+            "Wśród wyjaśnień zgodnych z obserwacjami preferowane jest najprostsze",
+            "Wykorzystuje najmniejszą liczbę pojęć i założeń",
+            "Może być pomocna przy ocenie wygody i prostoty teorii",
+            "Nie służy do rozstrzygania prawdziwości hipotezy",
+            "Wymaga utworzenia jak najbardziej skomplikowanego wyjaśnienia"
+        ],
+        correct: [0, 1, 2, 3]
+    }
+);
+
+questionGroups[2].questions.push(
+    {
+        question: "Które elementy należy usunąć lub poprawić jako część czystego kodu?",
+        type: "multiple",
+        options: [
+            "Nieaktualne komentarze",
+            "Zakomentowany stary kod",
+            "Nieosiągalne bloki, martwe funkcje i nieużywane importy",
+            "Nazwane stałe opisujące często używane granice",
+            "Przezroczyste zmienne opisujące kolejny etap algorytmu"
+        ],
+        correct: [0, 1, 2]
+    },
+    {
+        question: "Które praktyki pomagają ograniczyć nadmierną złożoność funkcji?",
+        type: "multiple",
+        options: [
+            "Jedna logiczna operacja na funkcję",
+            "Możliwie krótka lista argumentów",
+            "Zwracanie wyniku zamiast częstego używania argumentów wyjściowych",
+            "Dodanie jednego argumentu boolean sterującego dwoma zasadniczo innymi działaniami",
+            "Rozbijanie kodu na małe, jasne części"
+        ],
+        correct: [0, 1, 2, 4]
+    }
+);
+
+questionGroups[3].questions.push(
+    {
+        question: "Które stwierdzenia opisują pokrycie kodu i wystarczalność zestawu testów?",
+        type: "multiple",
+        options: [
+            "Narzędzia pokrycia pomagają wskazać fragmenty nieobjęte testami",
+            "Zielony fragment oznacza pokrycie przez test",
+            "Czerwony fragment nie został wykonany przez testowany zestaw",
+            "100% pokrycia samo w sobie gwarantuje kompletność testów",
+            "Zestaw jest wystarczający, gdy kontroluje istotne warunki i przypadki brzegowe"
+        ],
+        correct: [0, 1, 2, 4]
+    },
+    {
+        question: "Które elementy należy uwzględnić przy projektowaniu przypadków testowych?",
+        type: "multiple",
+        options: [
+            "Puste struktury danych",
+            "Pierwszy i ostatni element",
+            "Wartość zero i maksymalną dopuszczalną wartość",
+            "Wyłącznie przypadek najbardziej typowy",
+            "Wymagane obliczenia i istotne warunki"
+        ],
+        correct: [0, 1, 2, 4]
+    }
+);
+
+questionGroups[4].questions.push(
+    {
+        question: "Które stwierdzenia poprawnie opisują testy jednostkowe i integracyjne?",
+        type: "multiple",
+        options: [
+            "Testy jednostkowe weryfikują poprawność pojedynczych modułów",
+            "Testy integracyjne sprawdzają komunikację i interfejsy między modułami",
+            "Testy integracyjne są mało istotne, gdy istnieją testy jednostkowe",
+            "Oba rodzaje testów mogą być częściami zestawu automatycznego",
+            "Test jednostkowy zawsze integruje cały system"
+        ],
+        correct: [0, 1, 3]
+    },
+    {
+        question: "Które cechy charakteryzują strategie Top-Down i Bottom-Up?",
+        type: "multiple",
+        options: [
+            "Top-Down rozpoczyna od modułów wysokiego poziomu",
+            "Top-Down może zastępować dolne moduły stubami",
+            "Bottom-Up łączy stopniowo niższe warstwy z wyższymi",
+            "Bottom-Up zawsze integruje wszystkie moduły w jednym kroku",
+            "Obie strategie mogą być stosowane do stopniowego sprawdzania integracji"
+        ],
+        correct: [0, 1, 2, 4]
+    }
+);
+
+questionGroups[5].questions.push(
+    {
+        question: "Które pytania dotyczą kluczowych cech testów dymnych i regresji?",
+        type: "multiple",
+        options: [
+            "Test dymny wstępnie sprawdza podstawowe funkcje",
+            "Test dymny może pomóc zdecydować, czy warto kontynuować szczegółowe testowanie",
+            "Test regresji ponownie uruchamia testy po zmianie systemu",
+            "Test regresji zastępuje konieczność testów jednostkowych",
+            "Dobór testów regresji może uwzględniać koszt i priorytet"
+        ],
+        correct: [0, 1, 2, 4]
+    }
+);
+
+questionGroups[6].questions.push(
+    {
+        question: "Które elementy są wymagane do bezpiecznego Continuous Deployment?",
+        type: "multiple",
+        options: [
+            "Sprawne testy i wysoki poziom automatyzacji",
+            "Monitorowanie działania wdrożenia",
+            "Mechanizm rollbacku i kontrola wersji",
+            "Konfiguracja środowisk oraz nadzór nad wydaniem",
+            "Brak automatycznego budowania i testowania"
+        ],
+        correct: [0, 1, 2, 3]
+    },
+    {
+        question: "Które stwierdzenia prawidłowo opisują Continuous Delivery?",
+        type: "multiple",
+        options: [
+            "Po pomyślnym CI artefakt jest zbudowany i przetestowany",
+            "Artefakt jest gotowy do wdrożenia",
+            "Proces zwykle pozostawia decyzję o wdrożeniu do osobnej operacji lub zatwierdzenia",
+            "Wdrożenie na produkcję musi następować automatycznie po każdym commicie",
+            "Continuous Delivery oznacza Continuous Deployment"
+        ],
+        correct: [0, 1, 2]
+    }
+);
+
 const allQuestions = [];
 const categoryRanges = [];
 
