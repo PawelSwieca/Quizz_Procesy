@@ -27,15 +27,16 @@
 
     <div id="quiz-screen" class="hidden">
         <div class="progress">
-            <div class="progress-bar-container">
-                <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-bar-container" id="progress-bar-container" role="progressbar"
+                 aria-label="Postęp quizu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
             </div>
-            <span id="progress-text">1 / 20</span>
+            <span id="progress-text" aria-live="polite">1 / 20</span>
         </div>
-        <div class="question" id="question-text"></div>
+        <div class="question" id="question-text" aria-live="polite" aria-atomic="true"></div>
         <p id="question-hint" class="question-hint hidden"></p>
         <div id="options-container"></div>
-        <div id="feedback-message" class="feedback"></div>
+        <div id="feedback-message" class="feedback" role="status" aria-live="polite"></div>
         <button class="btn hidden" id="check-answer-btn">Sprawdź odpowiedzi</button>
         <button class="btn hidden" id="next-btn">Następne pytanie</button>
     </div>
@@ -44,6 +45,10 @@
         <h1>Koniec Quizu!</h1>
         <p class="intro-text">Oto Twój wynik z tej sesji:</p>
         <div class="score" id="score"></div>
+        <section id="answer-review" class="answer-review hidden" aria-labelledby="answer-review-heading">
+            <h2 id="answer-review-heading">Odpowiedzi do powtórki</h2>
+            <ol id="answer-review-list"></ol>
+        </section>
         <button class="btn" id="restart-btn">
             Następna sesja (kolejne 20 pytań z puli)
         </button>

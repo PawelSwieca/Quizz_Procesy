@@ -2,6 +2,8 @@ document.getElementById("total-q-count").innerText = allQuestions.length;
 let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v2`;
 
 let currentSessionQuestions = [];
+let currentSessionIndices = [];
+let sessionAnswers = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let hasAnswered = false;
@@ -110,11 +112,9 @@ function startQuiz() {
 
     // Bierzemy maksymalnie 20 pytań z przefiltrowanej puli
     let sessionIndices = filteredPool.slice(0, 20);
+    currentSessionIndices = sessionIndices;
     currentSessionQuestions = sessionIndices.map(index => allQuestions[index]);
-
-    // Usuwamy wylosowane pytania z głównej puli w localStorage
-    pool = pool.filter(index => !sessionIndices.includes(index));
-    localStorage.setItem(quiz_name, JSON.stringify(pool));
+    sessionAnswers = currentSessionQuestions.map(() => null);
 
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
@@ -143,8 +143,10 @@ function showQuestion() {
         ).toFixed(2)} pkt. Wynik za to pytanie nie spada poniżej zera.`
         : "";
 
-    const progressPercent = (currentQuestionIndex / currentSessionQuestions.length) * 100;
+    const progressPercent = Math.round(((currentQuestionIndex + 1) / currentSessionQuestions.length) * 100);
     document.getElementById("progress-bar").style.width = progressPercent + "%";
+    const progressContainer = document.getElementById("progress-bar-container");
+    progressContainer.setAttribute("aria-valuenow", progressPercent);
     document.getElementById("progress-text").innerText = `${currentQuestionIndex + 1} / ${currentSessionQuestions.length}`;
 
     const qTextEl = document.getElementById("question-text");
@@ -152,6 +154,13 @@ function showQuestion() {
 
     const optionsContainer = document.getElementById("options-container");
     optionsContainer.innerHTML = "";
+    optionsContainer.setAttribute("role", "group");
+    optionsContainer.setAttribute("aria-labelledby", "question-text");
+    if (isMultipleChoice) {
+        optionsContainer.setAttribute("aria-describedby", "question-hint");
+    } else {
+        optionsContainer.removeAttribute("aria-describedby");
+    }
 
     let optionsWithIndex = q.options.map((opt, index) => ({
         text: opt,
@@ -222,10 +231,12 @@ function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
         ? Math.max(0, (correctSelectedCount - incorrectSelectedCount) / correctAnswers.length)
         : correctSelectedCount === 1 ? 1 : 0;
     score += earnedPoints;
+    sessionAnswers[currentQuestionIndex] = selectedOptions;
 
     const options = document.querySelectorAll(".option");
     options.forEach(option => {
         option.style.pointerEvents = "none";
+        option.setAttribute("aria-disabled", "true");
         const isCorrect = option.dataset.isCorrect === "true";
         const isSelected = isMultipleChoice
             ? option.getAttribute("aria-checked") === "true"
@@ -264,6 +275,10 @@ function nextQuestion() {
 }
 
 function showResult() {
+    const pool = getQuestionPool();
+    const updatedPool = pool.filter(index => !currentSessionIndices.includes(index));
+    localStorage.setItem(quiz_name, JSON.stringify(updatedPool));
+
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
 
@@ -271,7 +286,41 @@ function showResult() {
     document.getElementById("score").innerText =
         `${score.toFixed(2)} / ${currentSessionQuestions.length} pkt (${percentage}%)`;
 
+    renderAnswerReview();
     updatePoolInfo();
+}
+
+function renderAnswerReview() {
+    const review = document.getElementById("answer-review");
+    const list = document.getElementById("answer-review-list");
+    list.innerHTML = "";
+
+    currentSessionQuestions.forEach((question, questionIndex) => {
+        const selected = sessionAnswers[questionIndex];
+        const correctAnswers = Array.isArray(question.correct) ? question.correct : [question.correct];
+        const isCorrect = selected !== null &&
+            selected.length === correctAnswers.length &&
+            selected.every(index => correctAnswers.includes(index));
+        if (isCorrect) return;
+
+        const item = document.createElement("li");
+        const questionText = document.createElement("strong");
+        questionText.textContent = question.question;
+        item.appendChild(questionText);
+
+        const selectedText = document.createElement("p");
+        selectedText.textContent = selected === null
+            ? "Twoja odpowiedź: brak odpowiedzi."
+            : `Twoja odpowiedź: ${selected.map(index => question.options[index]).join(", ")}`;
+        item.appendChild(selectedText);
+
+        const correctText = document.createElement("p");
+        correctText.textContent = `Poprawna odpowiedź: ${correctAnswers.map(index => question.options[index]).join(", ")}`;
+        item.appendChild(correctText);
+        list.appendChild(item);
+    });
+
+    review.classList.toggle("hidden", list.childElementCount === 0);
 }
 
 function showHome() {
