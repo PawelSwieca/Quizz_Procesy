@@ -11,11 +11,9 @@
     <div id="start-screen">
         <h1>Quiz: Procesy wytwarzania oprogramowania</h1>
         <p class="intro-text">
-            Przygotuj się do egzaminu! Z naszej puli
-            <strong><span id="total-q-count"></span> pytań</strong> aplikacja
-            wybiera partiami po <strong>20 unikalnych zagadnień</strong>, dopóki nie przejdziesz przez całą pulę.
-            Odpowiedzi również są tasowane na nowo za każdym podejściem.
-            W pytaniach wielokrotnego wyboru błędne zaznaczenia obniżają tylko wynik danego pytania (minimum 0 pkt).<br><br>
+            Sesja egzaminacyjna obejmuje <strong>25 pytań</strong> i trwa maksymalnie
+            <strong>50 minut</strong>. Pytania i odpowiedzi są tasowane przy każdym podejściu.
+            Wybrana kategoria ma pierwszeństwo; pozostałe pytania uzupełniające mogą pochodzić z całej puli.<br><br>
             <span id="pool-info" class="pool-info"></span>
         </p>
         <div id="category-buttons" class="category-buttons"></div>
@@ -26,15 +24,17 @@
     </div>
 
     <div id="quiz-screen" class="hidden">
+        <div class="quiz-header">
+            <span id="exam-timer" class="exam-timer" role="timer" aria-label="Czas do końca egzaminu" aria-live="off">50:00</span>
+        </div>
         <div class="progress">
             <div class="progress-bar-container" id="progress-bar-container" role="progressbar"
                  aria-label="Postęp quizu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
             </div>
-            <span id="progress-text" aria-live="polite">1 / 20</span>
+            <span id="progress-text" aria-live="polite">1 / 25</span>
         </div>
         <div class="question" id="question-text" aria-live="polite" aria-atomic="true"></div>
-        <p id="question-hint" class="question-hint hidden"></p>
         <div id="options-container"></div>
         <div id="feedback-message" class="feedback" role="status" aria-live="polite"></div>
         <button class="btn hidden" id="check-answer-btn">Sprawdź odpowiedzi</button>
@@ -50,7 +50,7 @@
             <ol id="answer-review-list"></ol>
         </section>
         <button class="btn" id="restart-btn">
-            Następna sesja (kolejne 20 pytań z puli)
+            Następna sesja
         </button>
         <button class="btn btn-secondary" id="home-btn">Powrót do strony głównej</button>
         <span id="pool-info2" class="pool-info"></span>
