@@ -1,5 +1,8 @@
-document.getElementById("total-q-count").innerText = allQuestions.length;
 let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v2`;
+const SESSION_SIZE = 25;
+const MULTIPLE_CHOICE_COUNT = 15;
+const SINGLE_CHOICE_COUNT = SESSION_SIZE - MULTIPLE_CHOICE_COUNT;
+const EXAM_DURATION_SECONDS = 50 * 60;
 
 let currentSessionQuestions = [];
 let currentSessionIndices = [];
@@ -8,6 +11,9 @@ let currentQuestionIndex = 0;
 let score = 0;
 let hasAnswered = false;
 let selectedCategory = "ALL"; // Wybrana kategoria
+let examDeadline = null;
+let examTimerInterval = null;
+let examExpired = false;
 
 // Funkcja tasująca
 function shuffle(array) {
@@ -64,6 +70,41 @@ function getFilteredPool() {
     return pool.filter(index => allQuestions[index].category === selectedCategory);
 }
 
+function selectSessionIndices(pool) {
+    const categoryPool = selectedCategory === "ALL"
+        ? pool
+        : pool.filter(index => allQuestions[index].category === selectedCategory);
+    const otherPool = pool.filter(index => !categoryPool.includes(index));
+    const usedIndices = allQuestions
+        .map((_, index) => index)
+        .filter(index => !pool.includes(index));
+    const usedCategoryIndices = selectedCategory === "ALL"
+        ? []
+        : usedIndices.filter(index => allQuestions[index].category === selectedCategory);
+    const usedOtherIndices = selectedCategory === "ALL"
+        ? usedIndices
+        : usedIndices.filter(index => allQuestions[index].category !== selectedCategory);
+
+    function chooseType(isMultipleChoice, count) {
+        const selected = [];
+        const candidateGroups = [categoryPool, otherPool, usedCategoryIndices, usedOtherIndices];
+
+        candidateGroups.forEach(group => {
+            if (selected.length >= count) return;
+            const candidates = shuffle(group.filter(index =>
+                Array.isArray(allQuestions[index].correct) === isMultipleChoice
+            ));
+            selected.push(...candidates.slice(0, count - selected.length));
+        });
+
+        return selected;
+    }
+
+    const multipleChoiceIndices = chooseType(true, MULTIPLE_CHOICE_COUNT);
+    const singleChoiceIndices = chooseType(false, SINGLE_CHOICE_COUNT);
+    return shuffle([...multipleChoiceIndices, ...singleChoiceIndices]);
+}
+
 // Aktualizacja tekstu informacyjnego
 function updatePoolInfo() {
     const filteredPool = getFilteredPool();
@@ -86,6 +127,36 @@ document.getElementById("restart-btn").addEventListener("click", startQuiz);
 document.getElementById("check-answer-btn").addEventListener("click", submitMultipleAnswer);
 document.getElementById("home-btn").addEventListener("click", showHome);
 
+function clearExamTimer() {
+    if (examTimerInterval !== null) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+    }
+    examDeadline = null;
+}
+
+function updateExamTimer() {
+    const remainingSeconds = Math.max(0, Math.ceil((examDeadline - Date.now()) / 1000));
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+    document.getElementById("exam-timer").textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    if (remainingSeconds === 0) {
+        clearExamTimer();
+        examExpired = true;
+        showResult();
+    }
+}
+
+function startExamTimer() {
+    clearExamTimer();
+    examExpired = false;
+    examDeadline = Date.now() + EXAM_DURATION_SECONDS * 1000;
+    updateExamTimer();
+    examTimerInterval = setInterval(updateExamTimer, 1000);
+}
+
 // Inicjalizacja przy starcie strony
 renderCategoryButtons();
 updatePoolInfo();
@@ -95,23 +166,13 @@ function startQuiz() {
     currentQuestionIndex = 0;
 
     let pool = getQuestionPool();
-    let filteredPool = getFilteredPool();
 
-    // Jeśli w wybranej kategorii skończyły się pytania, uzupełnij je z powrotem do puli
-    if (filteredPool.length === 0) {
-        const categoryIndices = allQuestions
-            .map((q, i) => ({ q, i }))
-            .filter(item => selectedCategory === "ALL" || item.q.category === selectedCategory)
-            .map(item => item.i);
-
-        pool = shuffle([...pool, ...categoryIndices]);
+    if (pool.length === 0) {
+        pool = shuffle(allQuestions.map((_, index) => index));
         localStorage.setItem(quiz_name, JSON.stringify(pool));
-        filteredPool = getFilteredPool();
-        alert("Przeszedłeś wszystkie pytania z tej kategorii! Pula dla niej została odświeżona.");
     }
 
-    // Bierzemy maksymalnie 20 pytań z przefiltrowanej puli
-    let sessionIndices = filteredPool.slice(0, 20);
+    const sessionIndices = selectSessionIndices(pool);
     currentSessionIndices = sessionIndices;
     currentSessionQuestions = sessionIndices.map(index => allQuestions[index]);
     sessionAnswers = currentSessionQuestions.map(() => null);
@@ -120,6 +181,7 @@ function startQuiz() {
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("quiz-screen").classList.remove("hidden");
 
+    startExamTimer();
     showQuestion();
 }
 
@@ -135,13 +197,6 @@ function showQuestion() {
     const q = currentSessionQuestions[currentQuestionIndex];
     const isMultipleChoice = Array.isArray(q.correct);
     const correctAnswers = isMultipleChoice ? q.correct : [q.correct];
-    const questionHint = document.getElementById("question-hint");
-    questionHint.classList.toggle("hidden", !isMultipleChoice);
-    questionHint.innerText = isMultipleChoice
-        ? `Wybierz wszystkie poprawne odpowiedzi. Każde poprawne zaznaczenie dodaje, a błędne odejmuje ${(
-            1 / correctAnswers.length
-        ).toFixed(2)} pkt. Wynik za to pytanie nie spada poniżej zera.`
-        : "";
 
     const progressPercent = Math.round(((currentQuestionIndex + 1) / currentSessionQuestions.length) * 100);
     document.getElementById("progress-bar").style.width = progressPercent + "%";
@@ -156,11 +211,7 @@ function showQuestion() {
     optionsContainer.innerHTML = "";
     optionsContainer.setAttribute("role", "group");
     optionsContainer.setAttribute("aria-labelledby", "question-text");
-    if (isMultipleChoice) {
-        optionsContainer.setAttribute("aria-describedby", "question-hint");
-    } else {
-        optionsContainer.removeAttribute("aria-describedby");
-    }
+    optionsContainer.removeAttribute("aria-describedby");
 
     let optionsWithIndex = q.options.map((opt, index) => ({
         text: opt,
@@ -226,9 +277,8 @@ function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
     hasAnswered = true;
 
     const correctSelectedCount = selectedOptions.filter(index => correctAnswers.includes(index)).length;
-    const incorrectSelectedCount = selectedOptions.length - correctSelectedCount;
     const earnedPoints = isMultipleChoice
-        ? Math.max(0, (correctSelectedCount - incorrectSelectedCount) / correctAnswers.length)
+        ? correctSelectedCount / correctAnswers.length
         : correctSelectedCount === 1 ? 1 : 0;
     score += earnedPoints;
     sessionAnswers[currentQuestionIndex] = selectedOptions;
@@ -275,12 +325,14 @@ function nextQuestion() {
 }
 
 function showResult() {
+    clearExamTimer();
     const pool = getQuestionPool();
     const updatedPool = pool.filter(index => !currentSessionIndices.includes(index));
     localStorage.setItem(quiz_name, JSON.stringify(updatedPool));
 
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
+    document.querySelector("#result-screen h1").textContent = examExpired ? "Czas minął!" : "Koniec egzaminu!";
 
     const percentage = Math.round((score / currentSessionQuestions.length) * 100);
     document.getElementById("score").innerText =
@@ -324,6 +376,7 @@ function renderAnswerReview() {
 }
 
 function showHome() {
+    clearExamTimer();
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
     document.getElementById("start-screen").classList.remove("hidden");
