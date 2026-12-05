@@ -268,7 +268,8 @@ function submitAnswer(correctAnswers, selectedOptions) {
     document.getElementById("check-answer-btn").disabled = true;
 
     const correctSelectedCount = selectedOptions.filter(index => correctAnswers.includes(index)).length;
-    const earnedPoints = correctSelectedCount / correctAnswers.length;
+    const hasIncorrectSelection = selectedOptions.some(index => !correctAnswers.includes(index));
+    const earnedPoints = hasIncorrectSelection ? 0 : correctSelectedCount / correctAnswers.length;
     score += earnedPoints;
     sessionAnswers[currentQuestionIndex] = selectedOptions;
 

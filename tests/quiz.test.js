@@ -120,12 +120,14 @@ test("both key types use identical keyboard-accessible checkboxes", () => {
     }
 });
 
-test("submitting either key type preserves scoring without wrong-answer penalties", () => {
+test("any incorrect selection gives zero, while correct-only selections keep partial credit", () => {
     for (const [correct, selected, expected] of [
-        [0, [0, 2], 1],
-        [0, [2], 0],
-        [[0, 1], [0, 2], 0.5],
-        [[0, 1], [0, 1, 2], 1],
+        [[0, 1], [0, 1, 2], 0],
+        [[0, 1], [0], 0.5],
+        [[0, 1], [0, 1], 1],
+        [[0, 1], [2, 3], 0],
+        [0, [0, 2], 0],
+        [0, [0], 1],
     ]) {
         const quiz = createQuiz();
         showFixture(quiz, correct);
@@ -135,12 +137,24 @@ test("submitting either key type preserves scoring without wrong-answer penaltie
 
         assert.equal(vm.runInContext("score", quiz.context), expected);
         assert.deepEqual(Array.from(vm.runInContext("sessionAnswers[0]", quiz.context)).sort(), selected);
-        assert.equal(choice(2).classList.contains("incorrect"), true);
+        assert.equal(choice(2).classList.contains("incorrect"), selected.includes(2));
         assert.equal(choice(0).getAttribute("aria-disabled"), "true");
         assert.equal(quiz.getElementById("check-answer-btn").disabled, true);
         choice(2).click();
-        assert.equal(choice(2).getAttribute("aria-checked"), "true");
+        assert.equal(choice(2).getAttribute("aria-checked"), String(selected.includes(2)));
     }
+});
+
+test("empty selections cannot be submitted or earn points", () => {
+    const quiz = createQuiz();
+    showFixture(quiz, [0, 1]);
+
+    quiz.getElementById("check-answer-btn").click();
+
+    assert.equal(vm.runInContext("score", quiz.context), 0);
+    assert.equal(vm.runInContext("sessionAnswers[0]", quiz.context), null);
+    assert.equal(vm.runInContext("hasAnswered", quiz.context), false);
+    assert.equal(quiz.getElementById("next-btn").classList.contains("hidden"), true);
 });
 
 test("sessions retain the 15/10 mix and the page loads local static scripts", () => {
