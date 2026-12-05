@@ -124,7 +124,7 @@ document.getElementById("reset-pool-btn").addEventListener("click", () => {
 document.getElementById("start-btn").addEventListener("click", startQuiz);
 document.getElementById("next-btn").addEventListener("click", nextQuestion);
 document.getElementById("restart-btn").addEventListener("click", startQuiz);
-document.getElementById("check-answer-btn").addEventListener("click", submitMultipleAnswer);
+document.getElementById("check-answer-btn").addEventListener("click", submitSelectedAnswers);
 document.getElementById("home-btn").addEventListener("click", showHome);
 
 function clearExamTimer() {
@@ -195,8 +195,7 @@ function showQuestion() {
     feedbackEl.innerText = "";
 
     const q = currentSessionQuestions[currentQuestionIndex];
-    const isMultipleChoice = Array.isArray(q.correct);
-    const correctAnswers = isMultipleChoice ? q.correct : [q.correct];
+    const correctAnswers = Array.isArray(q.correct) ? q.correct : [q.correct];
 
     const progressPercent = Math.round(((currentQuestionIndex + 1) / currentSessionQuestions.length) * 100);
     document.getElementById("progress-bar").style.width = progressPercent + "%";
@@ -225,26 +224,18 @@ function showQuestion() {
         optDiv.textContent = optObj.text;
         optDiv.dataset.isCorrect = correctAnswers.includes(optObj.originalIndex);
         optDiv.dataset.optionIndex = optObj.originalIndex;
-        optDiv.setAttribute("role", isMultipleChoice ? "checkbox" : "button");
+        optDiv.setAttribute("role", "checkbox");
         optDiv.setAttribute("tabindex", "0");
-        if (isMultipleChoice) {
-            optDiv.setAttribute("aria-checked", "false");
-        }
+        optDiv.setAttribute("aria-checked", "false");
 
         optDiv.addEventListener("click", function () {
             if (hasAnswered) return;
 
-            if (isMultipleChoice) {
-                const isSelected = this.getAttribute("aria-checked") === "true";
-                this.setAttribute("aria-checked", !isSelected);
-                this.classList.toggle("selected", !isSelected);
-                document.getElementById("check-answer-btn").disabled =
-                    !document.querySelectorAll(".option[aria-checked='true']").length;
-                return;
-            }
-
-            this.dataset.selected = "true";
-            submitAnswer(correctAnswers, [Number(this.dataset.optionIndex)], false);
+            const isSelected = this.getAttribute("aria-checked") === "true";
+            this.setAttribute("aria-checked", !isSelected);
+            this.classList.toggle("selected", !isSelected);
+            document.getElementById("check-answer-btn").disabled =
+                !document.querySelectorAll(".option[aria-checked='true']").length;
         });
         optDiv.addEventListener("keydown", function (event) {
             if (event.key === "Enter" || event.key === " ") {
@@ -255,14 +246,12 @@ function showQuestion() {
         optionsContainer.appendChild(optDiv);
     });
 
-    if (isMultipleChoice) {
-        const checkButton = document.getElementById("check-answer-btn");
-        checkButton.disabled = true;
-        checkButton.classList.remove("hidden");
-    }
+    const checkButton = document.getElementById("check-answer-btn");
+    checkButton.disabled = true;
+    checkButton.classList.remove("hidden");
 }
 
-function submitMultipleAnswer() {
+function submitSelectedAnswers() {
     if (hasAnswered) return;
 
     const q = currentSessionQuestions[currentQuestionIndex];
@@ -270,16 +259,16 @@ function submitMultipleAnswer() {
         .map(option => Number(option.dataset.optionIndex));
 
     if (selectedOptions.length === 0) return;
-    submitAnswer(q.correct, selectedOptions, true);
+    const correctAnswers = Array.isArray(q.correct) ? q.correct : [q.correct];
+    submitAnswer(correctAnswers, selectedOptions);
 }
 
-function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
+function submitAnswer(correctAnswers, selectedOptions) {
     hasAnswered = true;
+    document.getElementById("check-answer-btn").disabled = true;
 
     const correctSelectedCount = selectedOptions.filter(index => correctAnswers.includes(index)).length;
-    const earnedPoints = isMultipleChoice
-        ? correctSelectedCount / correctAnswers.length
-        : correctSelectedCount === 1 ? 1 : 0;
+    const earnedPoints = correctSelectedCount / correctAnswers.length;
     score += earnedPoints;
     sessionAnswers[currentQuestionIndex] = selectedOptions;
 
@@ -288,25 +277,15 @@ function submitAnswer(correctAnswers, selectedOptions, isMultipleChoice) {
         option.style.pointerEvents = "none";
         option.setAttribute("aria-disabled", "true");
         const isCorrect = option.dataset.isCorrect === "true";
-        const isSelected = isMultipleChoice
-            ? option.getAttribute("aria-checked") === "true"
-            : option.dataset.selected === "true";
+        const isSelected = option.getAttribute("aria-checked") === "true";
 
         if (isCorrect) option.classList.add("correct");
         if (isSelected && !isCorrect) option.classList.add("incorrect");
     });
 
     const feedbackEl = document.getElementById("feedback-message");
-    if (isMultipleChoice) {
-        feedbackEl.innerText = `Za to pytanie: ${earnedPoints.toFixed(2)} / 1 pkt.`;
-        feedbackEl.classList.add(earnedPoints === 1 ? "correct" : "incorrect");
-    } else {
-        const isCorrect = earnedPoints === 1;
-        feedbackEl.innerText = isCorrect
-            ? "Świetnie! Poprawna odpowiedź."
-            : "Niestety, zła odpowiedź.";
-        feedbackEl.classList.add(isCorrect ? "correct" : "incorrect");
-    }
+    feedbackEl.innerText = `Za to pytanie: ${earnedPoints.toFixed(2)} / 1 pkt.`;
+    feedbackEl.classList.add(earnedPoints === 1 ? "correct" : "incorrect");
 
     const nextButton = document.getElementById("next-btn");
     nextButton.classList.remove("hidden");
