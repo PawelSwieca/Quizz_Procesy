@@ -1,4 +1,5 @@
 let quiz_name = `${document.getElementsByName("quiz-name")[0].id}-v2`;
+const SECRET_CATEGORY = "secret service";
 const SESSION_SIZE = 25;
 const MULTIPLE_CHOICE_COUNT = 15;
 const SINGLE_CHOICE_COUNT = SESSION_SIZE - MULTIPLE_CHOICE_COUNT;
@@ -36,7 +37,7 @@ function renderCategoryButtons() {
 
     categories.forEach(cat => {
         const btn = document.createElement("button");
-        btn.innerText = cat === "ALL" ? "Wszystkie kategorie" : cat;
+        btn.innerText = cat === "ALL" ? "Wszystkie kategorie egzaminacyjne" : cat;
         btn.className = selectedCategory === cat ? "category-button selected" : "category-button";
         btn.setAttribute("aria-pressed", selectedCategory === cat);
 
@@ -51,12 +52,23 @@ function renderCategoryButtons() {
 }
 
 // Inicjalizacja lub pobranie puli indeksów z localStorage
+function getPoolKey() {
+    return selectedCategory === SECRET_CATEGORY ? `${quiz_name}-secret-service` : quiz_name;
+}
+
+function getPoolIndices() {
+    return allQuestions
+        .map((question, index) => ({question, index}))
+        .filter(({question}) => (question.category === SECRET_CATEGORY) === (selectedCategory === SECRET_CATEGORY))
+        .map(({index}) => index);
+}
+
 function getQuestionPool() {
-    let pool = localStorage.getItem(quiz_name);
+    const poolKey = getPoolKey();
+    let pool = localStorage.getItem(poolKey);
     if (!pool) {
-        let indices = Array.from({length: allQuestions.length}, (_, i) => i);
-        pool = shuffle(indices);
-        localStorage.setItem(quiz_name, JSON.stringify(pool));
+        pool = shuffle(getPoolIndices());
+        localStorage.setItem(poolKey, JSON.stringify(pool));
     } else {
         pool = JSON.parse(pool);
     }
@@ -71,23 +83,18 @@ function getFilteredPool() {
 }
 
 function selectSessionIndices(pool) {
+    if (selectedCategory === SECRET_CATEGORY) {
+        return shuffle([...pool]).slice(0, SESSION_SIZE);
+    }
+
     const categoryPool = selectedCategory === "ALL"
         ? pool
         : pool.filter(index => allQuestions[index].category === selectedCategory);
     const otherPool = pool.filter(index => !categoryPool.includes(index));
-    const usedIndices = allQuestions
-        .map((_, index) => index)
-        .filter(index => !pool.includes(index));
-    const usedCategoryIndices = selectedCategory === "ALL"
-        ? []
-        : usedIndices.filter(index => allQuestions[index].category === selectedCategory);
-    const usedOtherIndices = selectedCategory === "ALL"
-        ? usedIndices
-        : usedIndices.filter(index => allQuestions[index].category !== selectedCategory);
 
     function chooseType(isMultipleChoice, count) {
         const selected = [];
-        const candidateGroups = [categoryPool, otherPool, usedCategoryIndices, usedOtherIndices];
+        const candidateGroups = [categoryPool, otherPool];
 
         candidateGroups.forEach(group => {
             if (selected.length >= count) return;
@@ -102,21 +109,34 @@ function selectSessionIndices(pool) {
 
     const multipleChoiceIndices = chooseType(true, MULTIPLE_CHOICE_COUNT);
     const singleChoiceIndices = chooseType(false, SINGLE_CHOICE_COUNT);
-    return shuffle([...multipleChoiceIndices, ...singleChoiceIndices]);
+    const selected = [...multipleChoiceIndices, ...singleChoiceIndices];
+    const selectedIndices = new Set(selected);
+    const sessionSize = Math.min(SESSION_SIZE, pool.length);
+
+    [categoryPool, otherPool].forEach(group => {
+        if (selected.length >= sessionSize) return;
+        const candidates = shuffle(group.filter(index => !selectedIndices.has(index)));
+        candidates.slice(0, sessionSize - selected.length).forEach(index => {
+            selected.push(index);
+            selectedIndices.add(index);
+        });
+    });
+
+    return shuffle(selected);
 }
 
 // Aktualizacja tekstu informacyjnego
 function updatePoolInfo() {
     const filteredPool = getFilteredPool();
-    const catLabel = selectedCategory === "ALL" ? "w całej puli" : `w kategorii "${selectedCategory}"`;
-    const mess = `Pozostało ${filteredPool.length} pytań ${catLabel}, których jeszcze nie widziałeś.`;
+    const catLabel = selectedCategory === "ALL" ? "w puli egzaminacyjnej" : `w kategorii "${selectedCategory}"`;
+    const mess = `Pozostało ${filteredPool.length} pytań ${catLabel} w puli do wykorzystania.`;
     document.getElementById("pool-info").innerText = mess;
     document.getElementById("pool-info2").innerText = mess;
 }
 
 // Resetowanie ręczne całej puli
 document.getElementById("reset-pool-btn").addEventListener("click", () => {
-    localStorage.removeItem(quiz_name);
+    localStorage.removeItem(getPoolKey());
     updatePoolInfo();
     alert("Pula została zresetowana i przetasowana na nowo!");
 });
@@ -168,14 +188,19 @@ function startQuiz() {
     let pool = getQuestionPool();
 
     if (pool.length === 0) {
-        pool = shuffle(allQuestions.map((_, index) => index));
-        localStorage.setItem(quiz_name, JSON.stringify(pool));
+        pool = shuffle(getPoolIndices());
+        localStorage.setItem(getPoolKey(), JSON.stringify(pool));
     }
 
     const sessionIndices = selectSessionIndices(pool);
     currentSessionIndices = sessionIndices;
     currentSessionQuestions = sessionIndices.map(index => allQuestions[index]);
     sessionAnswers = currentSessionQuestions.map(() => null);
+
+    const selectedIndices = new Set(sessionIndices);
+    const remainingPool = pool.filter(index => !selectedIndices.has(index));
+    localStorage.setItem(getPoolKey(), JSON.stringify(remainingPool));
+    updatePoolInfo();
 
     document.getElementById("start-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.add("hidden");
@@ -306,9 +331,6 @@ function nextQuestion() {
 
 function showResult() {
     clearExamTimer();
-    const pool = getQuestionPool();
-    const updatedPool = pool.filter(index => !currentSessionIndices.includes(index));
-    localStorage.setItem(quiz_name, JSON.stringify(updatedPool));
 
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("result-screen").classList.remove("hidden");
