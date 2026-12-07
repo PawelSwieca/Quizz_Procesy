@@ -2603,7 +2603,7 @@ questionGroups[2].questions.push(
             "Zakomentowany stary kod",
             "Nieosiągalne bloki, martwe funkcje i nieużywane importy",
             "Nazwane stałe opisujące często używane granice",
-            "Przezroczyste zmienne opisujące kolejny etap algorytmu"
+            "Czytelne nazwy zmiennych, które opisują kolejny etap algorytmu"
         ],
         correct: [0, 1, 2]
     },
@@ -2716,6 +2716,412 @@ questionGroups[6].questions.push(
         correct: [0, 1, 2]
     }
 );
+
+questionGroups.push({
+    name: "secret service",
+    questions: [
+        {
+            question: "Która operacja Git służy do połączenia wielu commitów w jeden?",
+            options: [
+                "cherry-pick",
+                "squash",
+                "checkout",
+                "pull"
+            ],
+            correct: 1
+        },
+        {
+            question: "Co oznacza „ahead” w kontekście monitorowania zdalnych gałęzi?",
+            options: [
+                "Lokalne repozytorium ma zatwierdzone zmiany nieobecne w zdalnym repozytorium.",
+                "Lokalne repozytorium ma niezatwierdzone zmiany nieobecne w zdalnym repozytorium.",
+                "Zdalne repozytorium ma zatwierdzone zmiany nieobecne w lokalnym repozytorium.",
+                "Inny członek zespołu programistycznego właśnie edytuje kod obecny w zdalnej gałęzi."
+            ],
+            correct: 0
+        },
+        {
+            question: "Które zdanie dotyczące GIT jest prawdziwe?",
+            options: [
+                "Zmiany bazy dla scalania dokonuje się poleceniem merge.",
+                "Polecenie reset może być użyte do wycofania rewizji plików.",
+                "Gałąź master w git flow jest po to, aby dokonywać w niej czynności testujących i stabilizujących oprogramowanie.",
+                "Konsekwencją miękkiego resetu jest to, że zmiany, począwszy od wskazanej rewizji, trafiają do poczekalni."
+            ],
+            correct: [1, 3]
+        },
+        {
+            question: "Reguła „Moduły wysokopoziomowe, składające się na oprogramowanie, nie powinny być w ścisłej zależności od modułów niskopoziomowych” jest częścią:",
+            options: [
+                "YAGNI.",
+                "SOLID.",
+                "FIRST.",
+                "TDD."
+            ],
+            correct: 1
+        },
+        {
+            question: "Które stwierdzenie dotyczy SOLID?",
+            options: [
+                "Chcemy tworzyć kod, gdzie podklasy mogą zastępować klasy bazowe.",
+                "Nie chcemy niepotrzebnie komplikować kodu.",
+                "Chcemy tworzyć mniejsze interfejsy.",
+                "Chcemy rozszerzać działanie klas bez konieczności modyfikowania istniejącego kodu."
+            ],
+            correct: [0, 2, 3]
+        },
+        {
+            question: "Która reguła mówi, że większość systemów pracuje lepiej, jeśli są zbudowane prosto, niż jeśli ich budowa jest skomplikowana?",
+            options: [
+                "Żadna z pozostałych odpowiedzi.",
+                "YAGNI.",
+                "SOLID.",
+                "DRY."
+            ],
+            correct: 0
+        },
+        {
+            question: "Refaktoryzacja to:",
+            options: [
+                "Pisanie nowych funkcji z zastosowaniem reguł pisania dobrego kodu.",
+                "Przekształcenie istniejącego kodu do lepszej postaci.",
+                "Proces powiększania długu technicznego.",
+                "Synonim pisania testów automatycznych."
+            ],
+            correct: 1
+        },
+        {
+            question: "Kiedy warto zastanowić się nad refaktoryzacją kodu oprogramowania?",
+            options: [
+                "Fragmenty kodu stosują odmienne wzorce programistyczne.",
+                "Jest dużo komentarzy objaśniających działanie kodu.",
+                "Są długie klasy.",
+                "Jest obecny martwy kod."
+            ],
+            correct: [0, 1, 2, 3]
+        },
+        {
+            question: "Które zdanie dotyczące dobrych praktyk związanych z argumentami funkcji jest fałszywe?",
+            options: [
+                "Lista argumentów może być dowolnie długa.",
+                "Należy unikać argumentów logicznych w funkcjach.",
+                "Nazwy funkcji powinny być samodokumentujące się.",
+                "Należy unikać argumentów wyjściowych w funkcjach."
+            ],
+            correct: 0
+        },
+        {
+            question: "Co jest przykładem dobrej praktyki pisania kodu obiektowego?",
+            options: [
+                "Zadeklarowanie funkcji statycznej ogólnego przeznaczenia w specjalizowanej klasie.",
+                "Użycie polimorfizmu zamiast instrukcji warunkowej.",
+                "Klasa publiczna zagłębiona w innej klasie.",
+                "Unikanie wielopoziomowej nawigacji w stylu obiektKlasy1.getObiektKlasy2.getObiektKlasy3.*."
+            ],
+            correct: [1, 3]
+        },
+        {
+            question: "Reguła FIRST dotyczy:",
+            options: [
+                "Pisania kodu źródłowego.",
+                "Pisania testów.",
+                "Zapisywania migawek w repozytorium kodu.",
+                "Ciągłego wdrażania."
+            ],
+            correct: 1
+        },
+        {
+            question: "Co to znaczy wg TDD, że testy są od siebie niezależne?",
+            options: [
+                "Jeden test nie powinien konfigurować warunków do następnego testu.",
+                "Testy powinno dać się uruchomić w dowolnej kolejności.",
+                "Testy powinny być powtarzalne w każdym środowisku.",
+                "Brak danego środowiska nie może spowodować kłopotów z uruchomieniem testów."
+            ],
+            correct: [0, 1]
+        },
+        {
+            question: "„Brudne testy” to:",
+            options: [
+                "Testy pisane dla istniejącego kodu produkcyjnego.",
+                "Testy, których kod nie trzyma standardów jakości.",
+                "Testy, których kod nie jest samodokumentujący.",
+                "Testy, których kod zawiera komentarze."
+            ],
+            correct: 1
+        },
+        {
+            question: "Testy jednostkowe sprawdzają:",
+            options: [
+                "Poprawność działania pojedynczych metod lub obiektów.",
+                "Poprawność działania wyłącznie pojedynczych obiektów.",
+                "Zgodność pojedynczych wymagań funkcjonalnych z wykonanym oprogramowaniem.",
+                "Poprawność współpracy bazy danych z implementowanym oprogramowaniem."
+            ],
+            correct: 0
+        },
+        {
+            question: "Asercja to:",
+            options: [
+                "Warunkowe uruchomienie testu.",
+                "Weryfikacja założeń wobec kodu.",
+                "Parametryzowanie testu.",
+                "Wykonanie testu wielokrotnie z różnymi wartościami parametrów."
+            ],
+            correct: 1
+        },
+        {
+            question: "Które zapisy mają poprawną składnię natywnych asercji JUnit?",
+            options: [
+                "assertEquals(10, dodawanie(20, 10))",
+                "assertThat(wyjątek).isInstanceOf(NumberFormatException.class)",
+                "assertTrue(Numbers.isOdd(liczba))",
+                "assumeFalse(1 < 0)"
+            ],
+            correct: [0, 2]
+        },
+        {
+            question: "Adapter to wzorzec projektowy:",
+            options: [
+                "Konstrukcyjny.",
+                "Strukturalny.",
+                "Czynnościowy.",
+                "Stanowy."
+            ],
+            correct: 1
+        },
+        {
+            question: "Testy top-down to:",
+            options: [
+                "Testy, gdzie jako pierwsze są testowane moduły znajdujące się na najwyższym poziomie.",
+                "Testy, gdzie jako pierwsze są testowane moduły znajdujące się na najniższym poziomie.",
+                "Testy sprawdzające, bez wchodzenia w szczegóły, czy jest celowe i możliwe prowadzenie dalszych bardziej szczegółowych testów.",
+                "Brak poprawnej odpowiedzi."
+            ],
+            correct: 0
+        },
+        {
+            question: "Testy regresji to:",
+            options: [
+                "Testy, które mają sprawdzać poprawność programistyczną współpracy pomiędzy modułami oprogramowania.",
+                "Testy sprawdzające, bez wchodzenia w szczegóły, czy jest celowe i możliwe prowadzenie dalszych bardziej szczegółowych testów.",
+                "Testy skupiające się na pomiarze zdolności oprogramowania do zaspokojenia potrzeb jego użytkowników.",
+                "Testy sprawdzające, czy uprzednio wytworzone i przetestowane oprogramowanie nadal działa poprawnie po wprowadzonej zmianie."
+            ],
+            correct: 3
+        },
+        {
+            question: "Ciągłe wdrażanie (CD) to:",
+            options: [
+                "Częste i regularne włączanie bieżących zmian w kodzie do głównego repozytorium.",
+                "Regularne generowanie pewnego artefaktu, który może być dostarczony użytkownikom końcowym.",
+                "Regularne umieszczanie w środowisku produkcyjnym pewnego artefaktu.",
+                "Częste łączenie i usuwanie gałęzi w repozytorium kodu."
+            ],
+            correct: 2
+        },
+        {
+            question: "Które polecenie GIT służy do scalenia gałęzi (merge)?",
+            options: [
+                "rebase",
+                "merge",
+                "branch",
+                "init"
+            ],
+            correct: 1
+        },
+        {
+            question: "Które zdanie dotyczące rozwiązywania konfliktów w GIT jest fałszywe?",
+            options: [
+                "Konflikty mogą występować podczas scalania gałęzi.",
+                "GIT dodaje automatycznie znaczniki rozwiązywania konfliktu do plików.",
+                "W momencie rozwiązania konfliktów w poszczególnych plikach, GIT automatycznie dokończy proces scalania.",
+                "Do rozwiązania konfliktu wystarczy notatnik, nie trzeba specjalistycznego oprogramowania."
+            ],
+            correct: 2
+        },
+        {
+            question: "Rolą GIT hooks jest:",
+            options: [
+                "Umożliwienie reagowania na zdarzenia zachodzące w repozytorium.",
+                "Obowiązkowe uczestnictwo przy scalaniu gałęzi w GIT flow.",
+                "Bycie wskaźnikiem (hakiem), przez który można odwołać się do wybranej migawki.",
+                "Dostarczenie edytora do rozwiązywania konfliktów w plikach."
+            ],
+            correct: 0
+        },
+        {
+            question: "Która zasada mówi, że jeśli klasa jest podtypem drugiej klasy, to powinno być możliwe zastąpienie drugiej klasy przez pierwszą bez zakłócenia działania programu?",
+            options: [
+                "Zasada segregacji interfejsów.",
+                "Zasada odwrócenia zależności.",
+                "Zasada podstawienia Liskov.",
+                "Zasada otwarte-zamknięte."
+            ],
+            correct: 2
+        },
+        {
+            question: "Jakie są zalety posiadania jednej odpowiedzialności przez klasę?",
+            options: [
+                "Klasa ma mniej przypadków testowych.",
+                "Klasa ma mniej zależności.",
+                "Małe i dobrze zorganizowane klasy są łatwiejsze do przeszukiwania.",
+                "Brak konieczności stosowania wzorców projektowych."
+            ],
+            correct: [0, 1, 2]
+        },
+        {
+            question: "Reguła DRY zachęca do:",
+            options: [
+                "Tworzenia migawek o zakresie pojedynczej funkcji oprogramowania.",
+                "Unikania powtórzeń podczas pisania kodu źródłowego.",
+                "Unikania manualnych wielokrotnych czynności związanych z testowaniem oprogramowania.",
+                "Przyjęcia prostoty jako kluczowego celu podczas projektowania."
+            ],
+            correct: 1
+        },
+        {
+            question: "Które określenia dotyczą długu technicznego?",
+            options: [
+                "Koszt sprzętu potrzebnego do uruchomienia programu.",
+                "Czas potrzebny na przeszkolenie użytkowników programu.",
+                "Rezultat niedoskonałości kodu programu.",
+                "Koszt naprawy niedoskonałości kodu programu."
+            ],
+            correct: [2, 3]
+        },
+        {
+            question: "Które z poniższych elementów nie są martwym kodem?",
+            options: [
+                "Przestarzały komentarz.",
+                "Definicja funkcji, która nie jest wywoływana.",
+                "Magiczna liczba.",
+                "Blok obsługi wyjątku w kodzie nie zwracającym tego wyjątku."
+            ],
+            correct: [0, 2]
+        },
+        {
+            question: "Jak powinno się pisać dobre komentarze w kodzie?",
+            options: [
+                "Powinno się unikać komentarzy zawierających dane z systemu kontroli wersji.",
+                "Nie powinno się komentować prostych instrukcji w stylu „++licznik”.",
+                "Nie trzeba unikać komentarzy zawierających zakomentowany kod.",
+                "Komentarze powinny być pisane w jednym języku."
+            ],
+            correct: [0, 1, 3]
+        },
+        {
+            question: "Wskaż zdanie fałszywe w kontekście praktyk pisania dobrego kodu.",
+            options: [
+                "Nazwane stałe są lepsze niż użycie surowych liczb w kodzie.",
+                "Z perspektywy trudności czytania kodu, bez znaczenia, czy używa się warunków pozytywnych, czy negatywnych.",
+                "Jest wskazane, żeby tworzyć abstrakcje rozdzielające koncepcje na wyższym poziomie od szczegółów na niższym poziomie.",
+                "Klasa bazowa, korzystająca z nazw swoich typów pochodnych, nie traci niezależności."
+            ],
+            correct: [1, 3]
+        },
+        {
+            question: "Wskaż zdanie poprawne dotyczące TDD.",
+            options: [
+                "Procedura budowy oprogramowania rozpoczyna się od napisania testu.",
+                "Początkowo test może się nie kompilować.",
+                "Testy nie występują jako część dokumentacji.",
+                "Kod testów nie musi spełniać tych samych standardów jakości, co kod źródłowy."
+            ],
+            correct: [0, 1]
+        },
+        {
+            question: "Co to znaczy wg TDD, że testy są samo-kontrolowalne?",
+            options: [
+                "Nie powinno się porównywać plików testowych, żeby określić, czy test się powiódł.",
+                "Programista powinien sam poprzez testy manualne kontrolować poprawność kodu.",
+                "Wynik testu powinien jednoznacznie wskazywać powodzenie lub niepowodzenie.",
+                "Testy powinny się uruchamiać automatycznie."
+            ],
+            correct: [0, 2]
+        },
+        {
+            question: "Idea „wzorca błędów” podczas testowania polega na tym, że:",
+            options: [
+                "Problem w kodzie można zdiagnozować poprzez znalezienie wzorca błędów przypadków testowych.",
+                "Szczególną uwagę podczas konstruowania testów należy poświęcić warunkom granicznym.",
+                "Kod testujący nie utrzymywany zgodnie z tymi samymi standardami jakości, co kod produkcyjny, może być przyczyną problemów.",
+                "Trzeba uruchamiać testy automatycznie, bo programista może się pomylić."
+            ],
+            correct: 0
+        },
+        {
+            question: "Wzorzec BUILD-OPERATE-CHECK dotyczy:",
+            options: [
+                "Pisania kodu źródłowego.",
+                "Pisania kodu testów.",
+                "Ciągłej integracji.",
+                "Ciągłego wdrażania."
+            ],
+            correct: 1
+        },
+        {
+            question: "Które zdanie o asumpcji jest poprawne?",
+            options: [
+                "Nawet jeśli asumpcja zwróci fałsz, to wykonywane są kolejne testy.",
+                "Asumpcja to metoda uruchamiana po każdym teście.",
+                "Asumpcja to pakiet testów, dotyczący pewnej spójnej funkcjonalności.",
+                "Asumpcja to synonim testowanej koncepcji."
+            ],
+            correct: 0
+        },
+        {
+            question: "Która odpowiedź zawiera poprawną asercję w JUnit?",
+            options: [
+                "assertEquals(wartość1, wartość2)",
+                "assertArrayEquals(tablica1, tablica2)",
+                "assertNotSame(obiekt1, obiekt2)",
+                "assertThrows(klasaWyjątku, utworzonyObiektWyjątku)"
+            ],
+            correct: [0, 1, 2]
+        },
+        {
+            question: "Singleton to wzorzec projektowy:",
+            options: [
+                "Konstrukcyjny.",
+                "Strukturalny.",
+                "Czynnościowy.",
+                "Adaptacyjny."
+            ],
+            correct: 0
+        },
+        {
+            question: "Testy integracyjne to:",
+            options: [
+                "Testy sprawdzające poprawność programistyczną współpracy pomiędzy modułami oprogramowania.",
+                "Testy sprawdzające, bez wchodzenia w szczegóły, czy jest celowe i możliwe prowadzenie dalszych bardziej szczegółowych testów.",
+                "Testy sprawdzające poprawność modułów, które podlegają integracji.",
+                "Testy sprawdzające, czy uprzednio wytworzone i przetestowane oprogramowanie nadal działa poprawnie po wprowadzonej zmianie."
+            ],
+            correct: 0
+        },
+        {
+            question: "Testy użyteczności to:",
+            options: [
+                "Testy sprawdzające poprawność programistyczną współpracy pomiędzy modułami oprogramowania.",
+                "Testy sprawdzające, bez wchodzenia w szczegóły, czy jest celowe i możliwe prowadzenie dalszych bardziej szczegółowych testów.",
+                "Testy skupiające się na pomiarze zdolności produktu do zaspokojenia potrzeb jego użytkowników.",
+                "Testy sprawdzające, czy uprzednio wytworzone i przetestowane oprogramowanie nadal działa poprawnie po wprowadzonej zmianie."
+            ],
+            correct: 2
+        },
+        {
+            question: "Ciągła integracja (CI) to:",
+            options: [
+                "Częste i regularne włączanie bieżących zmian w kodzie do głównego repozytorium.",
+                "Regularne generowanie pewnego artefaktu, który może być dostarczony użytkownikom końcowym.",
+                "Regularne wdrażanie w środowisku produkcyjnym pewnego artefaktu.",
+                "Częste łączenie i usuwanie gałęzi w lokalnym repozytorium kodu."
+            ],
+            correct: 0
+        }
+    ]
+});
 
 const allQuestions = [];
 const categoryRanges = [];
